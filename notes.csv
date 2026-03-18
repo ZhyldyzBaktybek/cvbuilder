@@ -1,0 +1,33 @@
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVRecord;
+
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.Reader;
+
+public class CsvParser {
+    public static void main(String[] args) {
+        String filePath = "your_file.csv"; // Replace with your file path
+
+        try (Reader reader = new FileReader(filePath)) {
+            // Parsing CSV with Apache Commons CSV
+            Iterable<CSVRecord> records = CSVFormat.DEFAULT.withFirstRecordAsHeader().parse(reader);
+
+            // Iterate over the records
+            for (CSVRecord record : records) {
+                String section = record.get("Section"); // Assuming "Section" is one of the headers
+                String subSection = record.get("Sub-Section");
+                String variants = record.get("Variants");
+
+                // Print the extracted fields
+                System.out.println("Section: " + section);
+                System.out.println("Sub-Section: " + subSection);
+                System.out.println("Variants: " + variants);
+                System.out.println();
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
